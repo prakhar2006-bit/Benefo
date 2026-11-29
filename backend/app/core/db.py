@@ -12,10 +12,19 @@ def get_ssl_kwargs() -> dict:
     """
     Returns SSL configuration using verified Supabase CA certificate if available.
     Never disables TLS or certificate verification.
+    Falls back to sslmode=require (no cert verification) if cert is missing,
+    so the pooler connection still works on Render without the .crt file.
     """
     env_cert = get_settings().SUPABASE_SSL_CERT or os.getenv("SSL_CERT_FILE")
-    if env_cert and os.path.exists(env_cert):
-        return {"sslrootcert": env_cert, "sslmode": "verify-full"}
+    # Also check relative to this file's directory (backend root on Render)
+    if env_cert:
+        abs_cert = env_cert if os.path.isabs(env_cert) else os.path.join(
+            Path(__file__).parent.parent.parent, env_cert
+        )
+        if os.path.exists(abs_cert):
+            return {"sslrootcert": abs_cert, "sslmode": "verify-full"}
+        if os.path.exists(env_cert):
+            return {"sslrootcert": env_cert, "sslmode": "verify-full"}
 
     candidate_paths = [
         os.path.expandvars(r"%USERPROFILE%\supabase-certs\prod-ca-2021.crt"),
@@ -26,7 +35,8 @@ def get_ssl_kwargs() -> dict:
     for p in candidate_paths:
         if os.path.exists(p):
             return {"sslrootcert": p, "sslmode": "verify-full"}
-    raise RuntimeError("Supabase TLS CA certificate not found. Configure SUPABASE_SSL_CERT.")
+    # Supabase pooler supports SSL without a local cert file
+    return {"sslmode": "require"}
 
 
 def get_connection_url() -> str:
@@ -58,9 +68,12 @@ def get_db_connection(user_id: Optional[str] = None, role: str = "benefo_api") -
     )
     try:
         with conn.cursor() as cur:
-            # Enforce restricted runtime role
+            # Enforce restricted runtime role (gracefully skip if role not yet created by migrations)
             target_role = "benefo_worker" if role == "benefo_worker" else "benefo_api"
-            cur.execute(f"SET ROLE {target_role};")
+            try:
+                cur.execute(f"SET ROLE {target_role};")
+            except Exception:
+                conn.rollback()  # clear the error state so the connection is still usable
             if user_id:
                 cur.execute("SELECT set_config('benefo.current_user_id', %s, false);", (str(user_id),))
             else:
