@@ -67,22 +67,22 @@ export default function NotificationsPage() {
       case 'warning':
         return <AlertCircle className="w-4 h-4 text-amber-600" />;
       case 'scheme':
-        return <Bell className="w-4 h-4 text-purple-600" />;
+        return <Bell className="w-4 h-4 text-[#E8742A]" />;
       case 'verified':
         return <CheckCircle2 className="w-4 h-4 text-sky-600" />;
       default:
-        return <Bell className="w-4 h-4 text-slate-400" />;
+        return <Bell className="w-4 h-4 text-[#2B1A12]/55" />;
     }
   };
 
   return (
     <div className="max-w-4xl mx-auto space-y-6 pb-12">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-5 sm:p-6 rounded-3xl bg-white border border-slate-200/80 shadow-soft">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-5 sm:p-6 rounded-3xl bg-[#F4EBE1] border border-[#2B1A12] shadow-[4px_4px_0_#2B1A12]">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900">
+          <h1 className="text-2xl font-extrabold text-[#2B1A12]">
             Notifications & Alerts
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-[#2B1A12]/70 mt-1">
             Real-time updates regarding scheme changes, benefit disbursements, and document expiry.
           </p>
         </div>
@@ -90,7 +90,7 @@ export default function NotificationsPage() {
         <button
           onClick={markAllAsRead}
           disabled={loading || notifications.length === 0}
-          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 disabled:opacity-50 text-slate-700 transition-colors"
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#E6D8CC] hover:bg-slate-200 disabled:opacity-50 text-[#2B1A12] transition-colors"
         >
           <Check className="w-3.5 h-3.5" />
           <span>Mark All Read</span>
@@ -109,7 +109,7 @@ export default function NotificationsPage() {
           <button
             type="button"
             onClick={loadNotifications}
-            className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-white border border-rose-200 text-rose-700 font-semibold hover:bg-rose-100 shrink-0"
+            className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-[#F4EBE1] border border-rose-200 text-rose-700 font-semibold hover:bg-rose-100 shrink-0"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Retry
@@ -122,12 +122,12 @@ export default function NotificationsPage() {
           {[1, 2, 3].map((k) => (
             <div
               key={k}
-              className="h-24 rounded-2xl bg-white border border-slate-200/80 animate-pulse"
+              className="h-24 rounded-2xl bg-[#F4EBE1] border border-[#2B1A12] animate-pulse"
             />
           ))}
         </div>
       ) : notifications.length === 0 ? (
-        <div className="p-10 text-center rounded-3xl bg-white border border-slate-200/80 text-xs text-slate-500">
+        <div className="p-10 text-center rounded-3xl bg-[#F4EBE1] border border-[#2B1A12] text-xs text-[#2B1A12]/70">
           You have no notifications at the moment.
         </div>
       ) : (
@@ -138,23 +138,23 @@ export default function NotificationsPage() {
               onClick={() => !n.read && handleMarkOneRead(n.id)}
               className={`p-5 rounded-2xl border transition-all flex items-start justify-between gap-4 cursor-pointer ${
                 !n.read
-                  ? 'bg-purple-50/40 border-purple-200/80 shadow-soft'
-                  : 'bg-white border-slate-200/80'
+                  ? 'bg-[#F5B82E]/25/40 border-[#2B1A12] shadow-[4px_4px_0_#2B1A12]'
+                  : 'bg-[#F4EBE1] border-[#2B1A12]'
               }`}
             >
               <div className="flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-white shadow-xs border border-slate-100 flex items-center justify-center shrink-0 mt-0.5">
+                <div className="w-10 h-10 rounded-xl bg-[#F4EBE1] shadow-xs border border-[#2B1A12]/15 flex items-center justify-center shrink-0 mt-0.5">
                   {getIcon(n.type)}
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h4 className="text-sm font-bold text-slate-900">{n.title}</h4>
-                    {!n.read && <span className="w-2 h-2 rounded-full bg-violet-600"></span>}
+                    <h4 className="text-sm font-bold text-[#2B1A12]">{n.title}</h4>
+                    {!n.read && <span className="w-2 h-2 rounded-full bg-[#F5B82E] text-[#2B1A12]"></span>}
                   </div>
-                  <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                  <p className="text-xs text-[#2B1A12]/80 mt-1 leading-relaxed">
                     {n.description}
                   </p>
-                  <span className="text-[10px] text-slate-400 mt-2 block">
+                  <span className="text-[10px] text-[#2B1A12]/55 mt-2 block">
                     {n.time || 'Recent'} {n.date ? `• ${n.date}` : ''}
                   </span>
                 </div>
@@ -164,7 +164,7 @@ export default function NotificationsPage() {
                 <Link
                   to={`/schemes/${n.schemeId}`}
                   onClick={(e) => e.stopPropagation()}
-                  className="shrink-0 p-2 rounded-xl text-purple-700 hover:bg-purple-100/60"
+                  className="shrink-0 p-2 rounded-xl text-[#B84E10] hover:bg-[#FAD0A8]/55/60"
                   title="View Scheme"
                 >
                   <ArrowRight className="w-4 h-4" />
@@ -174,7 +174,7 @@ export default function NotificationsPage() {
                 <Link
                   to="/documents"
                   onClick={(e) => e.stopPropagation()}
-                  className="shrink-0 p-2 rounded-xl text-purple-700 hover:bg-purple-100/60"
+                  className="shrink-0 p-2 rounded-xl text-[#B84E10] hover:bg-[#FAD0A8]/55/60"
                   title="Manage Document"
                 >
                   <ArrowRight className="w-4 h-4" />

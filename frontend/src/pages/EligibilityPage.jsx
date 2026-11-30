@@ -46,11 +46,11 @@ export default function EligibilityPage() {
   if (loading) {
     return (
       <div className="max-w-3xl mx-auto py-16 text-center space-y-4">
-        <div className="w-14 h-14 rounded-full border-4 border-purple-200 border-t-purple-600 animate-spin mx-auto"></div>
-        <h2 className="text-lg font-bold text-slate-900">
+        <div className="w-14 h-14 rounded-full border-4 border-[#2B1A12] border-t-[#E8742A] animate-spin mx-auto"></div>
+        <h2 className="text-lg font-bold text-[#2B1A12]">
           Evaluating Multi-Condition Eligibility...
         </h2>
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-[#2B1A12]/70">
           Comparing your citizen profile and verified documents with official scheme rules.
         </p>
       </div>
@@ -71,13 +71,13 @@ export default function EligibilityPage() {
           <button
             type="button"
             onClick={runCheck}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-rose-200 text-rose-700 font-semibold hover:bg-rose-100 shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F4EBE1] border border-rose-200 text-rose-700 font-semibold hover:bg-rose-100 shrink-0"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Retry
           </button>
         </div>
-        <Link to="/schemes" className="text-xs font-semibold text-purple-700 hover:underline">
+        <Link to="/schemes" className="text-xs font-semibold text-[#B84E10] hover:underline">
           Back to Schemes Catalog
         </Link>
       </div>
@@ -107,18 +107,18 @@ export default function EligibilityPage() {
 
   return (
     <div className="max-w-4xl mx-auto space-y-6 pb-12">
-      <div className="flex items-center justify-between pb-2 border-b border-slate-200">
+      <div className="flex items-center justify-between pb-2 border-b border-[#2B1A12]">
         <div>
-          <span className="text-[11px] font-bold uppercase tracking-wider text-purple-700">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#B84E10]">
             Eligibility Verdict Dossier
           </span>
-          <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900">
+          <h1 className="text-xl sm:text-2xl font-extrabold text-[#2B1A12]">
             {schemeName}
           </h1>
         </div>
         <Link
           to={`/schemes/${id}`}
-          className="text-xs text-purple-700 hover:underline font-semibold"
+          className="text-xs text-[#B84E10] hover:underline font-semibold"
         >
           Scheme Details
         </Link>
@@ -126,12 +126,12 @@ export default function EligibilityPage() {
 
       {/* Main Status Verdict Card */}
       <div
-        className={`p-6 sm:p-8 rounded-3xl border shadow-soft transition-all ${
+        className={`p-6 sm:p-8 rounded-3xl border shadow-[4px_4px_0_#2B1A12] transition-all ${
           isEligible
             ? 'bg-gradient-to-br from-emerald-50/90 via-teal-50/50 to-white border-emerald-200'
             : isNotEligible
               ? 'bg-gradient-to-br from-rose-50/90 via-orange-50/50 to-white border-rose-200'
-              : 'bg-gradient-to-br from-amber-50/90 via-violet-50/50 to-white border-amber-200'
+              : 'bg-gradient-to-br from-amber-50/90 bg-[#F5B82E] to-white border-amber-200'
         }`}
       >
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -172,18 +172,18 @@ export default function EligibilityPage() {
                       : 'Status: Additional Info Required'}
                 </span>
               </div>
-              <h2 className="text-2xl font-black text-slate-900 mt-1">
+              <h2 className="text-2xl font-black text-[#2B1A12] mt-1">
                 {isEligible
                   ? `You are eligible${schemeBenefit ? ` for ${schemeBenefit}` : ''}!`
                   : isNotEligible
                     ? 'One or more official conditions were not satisfied'
                     : 'We need a few more details to confirm eligibility'}
               </h2>
-              <p className="text-xs text-slate-600 mt-1">
+              <p className="text-xs text-[#2B1A12]/80 mt-1">
                 {evaluation.explanation || (
                   <>
                     Evaluation performed on citizen profile of{' '}
-                    <span className="font-semibold text-slate-800">
+                    <span className="font-semibold text-[#2B1A12]">
                       {profile.fullName || 'Citizen'}
                     </span>
                     {profile.state ? ` (${profile.state})` : ''}.
@@ -194,8 +194,8 @@ export default function EligibilityPage() {
           </div>
 
           {isEligible && schemeBenefit && (
-            <div className="p-3 rounded-2xl bg-white border border-emerald-200 shrink-0 text-center sm:text-right shadow-xs">
-              <span className="text-[10px] text-slate-400 block font-semibold">
+            <div className="p-3 rounded-2xl bg-[#F4EBE1] border border-emerald-200 shrink-0 text-center sm:text-right shadow-xs">
+              <span className="text-[10px] text-[#2B1A12]/55 block font-semibold">
                 Confirmed Grant
               </span>
               <span className="text-lg font-black text-emerald-700">
@@ -207,8 +207,8 @@ export default function EligibilityPage() {
       </div>
 
       {satisfied.length > 0 && (
-        <div className="p-6 rounded-3xl bg-white border border-slate-200/80 shadow-soft space-y-4">
-          <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+        <div className="p-6 rounded-3xl bg-[#F4EBE1] border border-[#2B1A12] shadow-[4px_4px_0_#2B1A12] space-y-4">
+          <h3 className="text-sm font-bold text-[#2B1A12] flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
             <span>Conditions Satisfied</span>
           </h3>
@@ -227,8 +227,8 @@ export default function EligibilityPage() {
       )}
 
       {(unsatisfied.length > 0 || missing.length > 0) && (
-        <div className="p-6 rounded-3xl bg-white border border-slate-200/80 shadow-soft space-y-4">
-          <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+        <div className="p-6 rounded-3xl bg-[#F4EBE1] border border-[#2B1A12] shadow-[4px_4px_0_#2B1A12] space-y-4">
+          <h3 className="text-sm font-bold text-[#2B1A12] flex items-center gap-2">
             <AlertCircle className="w-4 h-4 text-rose-600" />
             <span>Unsatisfied or Incomplete Criteria</span>
           </h3>
@@ -255,7 +255,7 @@ export default function EligibilityPage() {
           {missing.length > 0 && (
             <Link
               to="/profile"
-              className="inline-block text-xs font-semibold text-purple-700 hover:underline"
+              className="inline-block text-xs font-semibold text-[#B84E10] hover:underline"
             >
               Update missing details in Citizen Profile →
             </Link>
@@ -264,13 +264,13 @@ export default function EligibilityPage() {
       )}
 
       {requiredDocs.length > 0 && (
-        <div className="p-6 rounded-3xl bg-white border border-slate-200/80 shadow-soft space-y-4">
-          <h3 className="text-sm font-bold text-slate-900 flex items-center justify-between">
+        <div className="p-6 rounded-3xl bg-[#F4EBE1] border border-[#2B1A12] shadow-[4px_4px_0_#2B1A12] space-y-4">
+          <h3 className="text-sm font-bold text-[#2B1A12] flex items-center justify-between">
             <span className="flex items-center gap-2">
-              <FileText className="w-4 h-4 text-purple-600" />
+              <FileText className="w-4 h-4 text-[#E8742A]" />
               <span>Document Readiness for Application</span>
             </span>
-            <Link to="/documents" className="text-xs text-purple-700 hover:underline">
+            <Link to="/documents" className="text-xs text-[#B84E10] hover:underline">
               Manage Documents Vault
             </Link>
           </h3>
@@ -286,9 +286,9 @@ export default function EligibilityPage() {
               return (
                 <div
                   key={idx}
-                  className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between text-xs"
+                  className="p-3 rounded-xl bg-[#FAF5EF] border border-[#2B1A12] flex items-center justify-between text-xs"
                 >
-                  <span className="font-medium text-slate-800">{label}</span>
+                  <span className="font-medium text-[#2B1A12]">{label}</span>
                   {isUploaded ? (
                     <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1">
                       <CheckCircle2 className="w-3 h-3" /> Ready
@@ -306,12 +306,12 @@ export default function EligibilityPage() {
       )}
 
       {officialUrl && (
-        <div className="p-6 rounded-3xl bg-gradient-to-r from-violet-900 to-purple-950 text-white shadow-elevated flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="p-6 rounded-3xl bg-gradient-to-r bg-[#F5B82E] bg-[#F5B82E] text-white shadow-[6px_6px_0_#2B1A12] flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
             <h4 className="text-base font-bold">
               Ready to claim this government benefit?
             </h4>
-            <p className="text-xs text-purple-200 mt-0.5">
+            <p className="text-xs text-[#B84E10] mt-0.5">
               Follow the official government portal link or visit your local CSC with your document bundle.
             </p>
           </div>
@@ -320,7 +320,7 @@ export default function EligibilityPage() {
             href={officialUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold text-purple-950 bg-white hover:bg-purple-50 shadow-md transition-all shrink-0"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold text-[#B84E10] bg-[#F4EBE1] hover:bg-[#F5B82E]/25 shadow-md transition-all shrink-0"
           >
             <span>Apply on Official Portal</span>
             <ExternalLink className="w-3.5 h-3.5" />

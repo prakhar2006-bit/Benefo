@@ -80,11 +80,11 @@ export default function DashboardPage() {
   return (
     <div className="space-y-8 pb-12">
       {/* Welcome & Persona Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-violet-900 via-purple-900 to-indigo-950 text-white shadow-elevated relative overflow-hidden">
-        <div className="absolute right-0 top-0 w-96 h-96 bg-fuchsia-500/10 rounded-full filter blur-3xl pointer-events-none"></div>
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 sm:p-8 rounded-3xl bg-gradient-to-r bg-[#F5B82E] bg-[#F5B82E] to-indigo-950 text-white shadow-[6px_6px_0_#2B1A12] relative overflow-hidden">
+        <div className="absolute right-0 top-0 w-96 h-96 bg-[#F5B82E]/30 rounded-full filter blur-3xl pointer-events-none"></div>
 
         <div className="relative z-10 space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-xs font-semibold text-purple-200 border border-white/15">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F4EBE1]/10 backdrop-blur-md text-xs font-semibold text-[#B84E10] border border-white/15">
             <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
             <span>
               Citizen Profile: {profile.state || user?.state || 'India'}
@@ -95,25 +95,25 @@ export default function DashboardPage() {
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
             Namaste, {displayName} ji!
           </h1>
-          <p className="text-xs sm:text-sm text-purple-200 max-w-xl leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#B84E10] max-w-xl leading-relaxed">
             Welcome to your personalized welfare dashboard. Track your verified profile readiness, eligible schemes, and document alerts.
           </p>
         </div>
 
-        <div className="relative z-10 bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-2xl flex items-center gap-4 shrink-0">
-          <div className="w-14 h-14 rounded-full bg-white/20 flex items-center justify-center relative">
+        <div className="relative z-10 bg-[#F4EBE1]/10 backdrop-blur-md border border-white/20 p-4 rounded-2xl flex items-center gap-4 shrink-0">
+          <div className="w-14 h-14 rounded-full bg-[#F4EBE1]/20 flex items-center justify-center relative">
             <span className="text-lg font-black text-white">{effectiveScore}%</span>
           </div>
           <div>
             <p className="text-xs font-bold text-white">Profile Readiness</p>
-            <p className="text-[11px] text-purple-200">
+            <p className="text-[11px] text-[#B84E10]">
               {effectiveScore >= 75
                 ? 'Eligible for 1-click check'
                 : 'Complete profile for best match'}
             </p>
             <Link
               to="/profile"
-              className="text-[11px] text-fuchsia-300 font-semibold hover:underline flex items-center gap-1 mt-0.5"
+              className="text-[11px] text-[#B84E10] font-semibold hover:underline flex items-center gap-1 mt-0.5"
             >
               <span>Update Details</span>
               <ChevronRight className="w-3 h-3" />
@@ -134,7 +134,7 @@ export default function DashboardPage() {
           <button
             type="button"
             onClick={loadDashboard}
-            className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-white border border-rose-200 text-rose-700 font-semibold hover:bg-rose-100 shrink-0"
+            className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-[#F4EBE1] border border-rose-200 text-rose-700 font-semibold hover:bg-rose-100 shrink-0"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Retry
@@ -143,19 +143,19 @@ export default function DashboardPage() {
       )}
 
       {/* Primary Highlight: Talk to BENEFO Section */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-white border border-purple-100 shadow-soft relative overflow-hidden">
+      <div className="p-6 sm:p-8 rounded-3xl bg-[#F4EBE1] border border-[#2B1A12]/25 shadow-[4px_4px_0_#2B1A12] relative overflow-hidden">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
           <div className="flex-1 space-y-3 text-center lg:text-left">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-purple-700 bg-purple-50 px-3 py-1 rounded-full border border-purple-200/60">
-              <Sparkles className="w-3.5 h-3.5 text-purple-600" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#B84E10] bg-[#F5B82E]/25 px-3 py-1 rounded-full border border-[#2B1A12]/60">
+              <Sparkles className="w-3.5 h-3.5 text-[#E8742A]" />
               <span>Voice-First AI Assistant</span>
             </span>
 
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#2B1A12] tracking-tight">
               Have a Question About Your Benefits?
             </h2>
 
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-xl">
+            <p className="text-xs sm:text-sm text-[#2B1A12]/80 leading-relaxed max-w-xl">
               Tap the orb to ask in Hindi or English. Inquire about PM-KISAN payments, Ayushman Bharat health card, or education grants.
             </p>
 
@@ -171,7 +171,7 @@ export default function DashboardPage() {
                     handleUserMessage(query);
                     navigate('/assistant');
                   }}
-                  className="text-xs text-purple-700 bg-purple-50 hover:bg-purple-100 border border-purple-200/80 rounded-xl px-3 py-1.5 transition-colors"
+                  className="text-xs text-[#B84E10] bg-[#F5B82E]/25 hover:bg-[#FAD0A8]/55 border border-[#2B1A12] rounded-xl px-3 py-1.5 transition-colors"
                 >
                   "{query}"
                 </button>
@@ -183,7 +183,7 @@ export default function DashboardPage() {
             <AiOrb state={assistantState} size="lg" onClick={handleOrbClick} showWaveform={true} />
             <button
               onClick={handleOrbClick}
-              className="mt-2 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-violet-600 hover:bg-violet-700 shadow-md shadow-purple-500/20 transition-all"
+              className="mt-2 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#F5B82E] text-[#2B1A12] hover:bg-[#E8742A] shadow-md  transition-all"
             >
               <Mic className="w-3.5 h-3.5" />
               <span>Open Voice Studio</span>
@@ -194,24 +194,24 @@ export default function DashboardPage() {
 
       {/* Eligibility Overview & Document Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-soft">
+        <div className="p-5 rounded-2xl bg-[#F4EBE1] border border-[#2B1A12] shadow-[4px_4px_0_#2B1A12]">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500">Matched Schemes</span>
-            <span className="p-2 rounded-xl bg-purple-50 text-purple-700">
+            <span className="text-xs font-semibold text-[#2B1A12]/70">Matched Schemes</span>
+            <span className="p-2 rounded-xl bg-[#F5B82E]/25 text-[#B84E10]">
               <Building2 className="w-4 h-4" />
             </span>
           </div>
-          <p className="text-2xl font-black text-slate-900 mt-2">
+          <p className="text-2xl font-black text-[#2B1A12] mt-2">
             {loading ? '...' : `${matchedSchemesCount} Schemes`}
           </p>
-          <p className="text-[11px] text-purple-700 mt-1 font-medium">
+          <p className="text-[11px] text-[#B84E10] mt-1 font-medium">
             Matched with your citizen profile
           </p>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-soft">
+        <div className="p-5 rounded-2xl bg-[#F4EBE1] border border-[#2B1A12] shadow-[4px_4px_0_#2B1A12]">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500">Confirmed Eligible</span>
+            <span className="text-xs font-semibold text-[#2B1A12]/70">Confirmed Eligible</span>
             <span className="p-2 rounded-xl bg-emerald-50 text-emerald-700">
               <CheckCircle2 className="w-4 h-4" />
             </span>
@@ -219,27 +219,27 @@ export default function DashboardPage() {
           <p className="text-2xl font-black text-emerald-600 mt-2">
             {loading ? '...' : `${eligibleSchemesCount} Schemes`}
           </p>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[11px] text-[#2B1A12]/70 mt-1">
             Verified against official rules
           </p>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-soft">
+        <div className="p-5 rounded-2xl bg-[#F4EBE1] border border-[#2B1A12] shadow-[4px_4px_0_#2B1A12]">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500">Verified Documents</span>
+            <span className="text-xs font-semibold text-[#2B1A12]/70">Verified Documents</span>
             <span className="p-2 rounded-xl bg-sky-50 text-sky-700">
               <ShieldCheck className="w-4 h-4" />
             </span>
           </div>
-          <p className="text-2xl font-black text-slate-900 mt-2">
+          <p className="text-2xl font-black text-[#2B1A12] mt-2">
             {loading ? '...' : `${verifiedDocsCount} Documents`}
           </p>
-          <p className="text-[11px] text-slate-500 mt-1">Stored in encrypted vault</p>
+          <p className="text-[11px] text-[#2B1A12]/70 mt-1">Stored in encrypted vault</p>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-soft">
+        <div className="p-5 rounded-2xl bg-[#F4EBE1] border border-[#2B1A12] shadow-[4px_4px_0_#2B1A12]">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-500">Needs Attention</span>
+            <span className="text-xs font-semibold text-[#2B1A12]/70">Needs Attention</span>
             <span className="p-2 rounded-xl bg-amber-50 text-amber-700">
               <AlertCircle className="w-4 h-4" />
             </span>
@@ -247,7 +247,7 @@ export default function DashboardPage() {
           <p className="text-2xl font-black text-amber-600 mt-2">
             {loading ? '...' : `${attentionCount} Action`}
           </p>
-          <p className="text-[11px] text-slate-500 mt-1">
+          <p className="text-[11px] text-[#2B1A12]/70 mt-1">
             Review missing fields or documents
           </p>
         </div>
@@ -257,16 +257,16 @@ export default function DashboardPage() {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-lg sm:text-xl font-bold text-slate-900">
+            <h2 className="text-lg sm:text-xl font-bold text-[#2B1A12]">
               Recommended for {displayName}
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#2B1A12]/70">
               Selected based on your current socio-economic profile and published policies.
             </p>
           </div>
           <Link
             to="/schemes"
-            className="text-xs font-bold text-purple-700 hover:text-purple-900 flex items-center gap-1"
+            className="text-xs font-bold text-[#B84E10] hover:text-[#2B1A12] flex items-center gap-1"
           >
             <span>View All</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -278,7 +278,7 @@ export default function DashboardPage() {
             {[1, 2, 3].map((k) => (
               <div
                 key={k}
-                className="h-56 rounded-2xl bg-white border border-slate-200 animate-pulse"
+                className="h-56 rounded-2xl bg-[#F4EBE1] border border-[#2B1A12] animate-pulse"
               />
             ))}
           </div>
@@ -298,9 +298,9 @@ export default function DashboardPage() {
             ))}
           </div>
         ) : (
-          <div className="p-6 rounded-2xl bg-white border border-slate-200 text-xs text-slate-600">
+          <div className="p-6 rounded-2xl bg-[#F4EBE1] border border-[#2B1A12] text-xs text-[#2B1A12]/80">
             No scheme recommendations available yet. Update your{' '}
-            <Link to="/profile" className="text-purple-700 font-semibold underline">
+            <Link to="/profile" className="text-[#B84E10] font-semibold underline">
               citizen profile
             </Link>{' '}
             to compute eligibility matches.

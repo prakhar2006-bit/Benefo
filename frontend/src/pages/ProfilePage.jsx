@@ -42,28 +42,28 @@ export default function ProfilePage() {
   return (
     <div className="max-w-4xl mx-auto space-y-6 pb-12">
       {/* Header with Completion Meter */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-3xl bg-white border border-slate-200/80 shadow-soft">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-3xl bg-[#F4EBE1] border border-[#2B1A12] shadow-[4px_4px_0_#2B1A12]">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-50 text-purple-700 text-xs font-semibold border border-purple-200/80 mb-2">
-            <ShieldCheck className="w-3.5 h-3.5 text-purple-600" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5B82E]/25 text-[#B84E10] text-xs font-semibold border border-[#2B1A12] mb-2">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#E8742A]" />
             <span>Encrypted Citizen Vault</span>
           </div>
-          <h1 className="text-2xl font-extrabold text-slate-900">
+          <h1 className="text-2xl font-extrabold text-[#2B1A12]">
             Citizen Profile Management
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs text-[#2B1A12]/70 mt-1">
             Keep your socio-economic parameters up to date to ensure 100% accurate scheme eligibility.
           </p>
         </div>
 
         {/* Readiness Meter Card */}
-        <div className="p-4 rounded-2xl bg-gradient-to-br from-purple-50 to-violet-50 border border-purple-100 flex items-center gap-4 shrink-0">
-          <div className="w-12 h-12 rounded-full bg-violet-600 text-white font-extrabold text-sm flex items-center justify-center">
+        <div className="p-4 rounded-2xl bg-gradient-to-br from-[#F4EBE1] to-[#E6D8CC] border border-[#2B1A12]/25 flex items-center gap-4 shrink-0">
+          <div className="w-12 h-12 rounded-full bg-[#F5B82E] text-[#2B1A12] text-white font-extrabold text-sm flex items-center justify-center">
             {completionScore}%
           </div>
           <div>
-            <span className="text-xs font-bold text-purple-950">Profile Completeness</span>
-            <p className="text-[11px] text-purple-700">All mandatory criteria recorded</p>
+            <span className="text-xs font-bold text-[#B84E10]">Profile Completeness</span>
+            <p className="text-[11px] text-[#B84E10]">All mandatory criteria recorded</p>
           </div>
         </div>
       </div>
@@ -80,7 +80,7 @@ export default function ProfilePage() {
       )}
 
       {/* Tabs Navigation */}
-      <div className="flex border-b border-slate-200 bg-white rounded-2xl p-1 shadow-xs overflow-x-auto">
+      <div className="flex border-b border-[#2B1A12] bg-[#F4EBE1] rounded-2xl p-1 shadow-xs overflow-x-auto">
         {[
           { id: "personal", label: "Personal Information", icon: User },
           { id: "location", label: "Location & Residence", icon: MapPin },
@@ -94,8 +94,8 @@ export default function ProfilePage() {
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap ${
                 activeTab === tab.id
-                  ? 'bg-purple-600 text-white shadow-sm'
-                  : 'text-slate-600 hover:text-purple-700 hover:bg-slate-50'
+                  ? 'bg-[#F5B82E] text-[#2B1A12] text-white shadow-sm'
+                  : 'text-[#2B1A12]/80 hover:text-[#B84E10] hover:bg-[#FAF5EF]'
               }`}
             >
               <Icon className="w-4 h-4" />
@@ -106,67 +106,67 @@ export default function ProfilePage() {
       </div>
 
       {/* Form Card */}
-      <form onSubmit={handleSave} className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-soft space-y-6">
+      <form onSubmit={handleSave} className="bg-[#F4EBE1] rounded-3xl p-6 sm:p-8 border border-[#2B1A12] shadow-[4px_4px_0_#2B1A12] space-y-6">
         {/* Tab 1: Personal Information */}
         {activeTab === 'personal' && (
           <div className="space-y-4">
-            <h3 className="text-sm font-bold text-slate-900 border-b border-slate-100 pb-2">
+            <h3 className="text-sm font-bold text-[#2B1A12] border-b border-[#2B1A12]/15 pb-2">
               Identity & Contact Details
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
+                <label className="block text-xs font-semibold text-[#2B1A12] mb-1">Full Name *</label>
                 <input
                   type="text"
                   name="fullName"
                   value={formData.fullName || ''}
                   onChange={handleChange}
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-400"
+                  className="w-full px-3.5 py-2.5 bg-[#FAF5EF] border border-[#2B1A12] rounded-xl text-xs sm:text-sm focus:bg-[#F4EBE1] focus:outline-none focus:ring-2 focus:ring-[#E8742A]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Native Name (Hindi)</label>
+                <label className="block text-xs font-semibold text-[#2B1A12] mb-1">Native Name (Hindi)</label>
                 <input
                   type="text"
                   name="nativeName"
                   value={formData.nativeName || ''}
                   onChange={handleChange}
                   placeholder="e.g. रमेश चंद्र पटेल"
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-400"
+                  className="w-full px-3.5 py-2.5 bg-[#FAF5EF] border border-[#2B1A12] rounded-xl text-xs sm:text-sm focus:bg-[#F4EBE1] focus:outline-none focus:ring-2 focus:ring-[#E8742A]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Date of Birth</label>
+                <label className="block text-xs font-semibold text-[#2B1A12] mb-1">Date of Birth</label>
                 <input
                   type="date"
                   name="dateOfBirth"
                   value={formData.dateOfBirth || ''}
                   onChange={handleChange}
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-400"
+                  className="w-full px-3.5 py-2.5 bg-[#FAF5EF] border border-[#2B1A12] rounded-xl text-xs sm:text-sm focus:bg-[#F4EBE1] focus:outline-none focus:ring-2 focus:ring-[#E8742A]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Age (Years) *</label>
+                <label className="block text-xs font-semibold text-[#2B1A12] mb-1">Age (Years) *</label>
                 <input
                   type="number"
                   name="age"
                   value={formData.age || ''}
                   onChange={handleChange}
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-400"
+                  className="w-full px-3.5 py-2.5 bg-[#FAF5EF] border border-[#2B1A12] rounded-xl text-xs sm:text-sm focus:bg-[#F4EBE1] focus:outline-none focus:ring-2 focus:ring-[#E8742A]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Gender *</label>
+                <label className="block text-xs font-semibold text-[#2B1A12] mb-1">Gender *</label>
                 <select
                   name="gender"
                   value={formData.gender || ''}
                   onChange={handleChange}
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-400"
+                  className="w-full px-3.5 py-2.5 bg-[#FAF5EF] border border-[#2B1A12] rounded-xl text-xs sm:text-sm focus:bg-[#F4EBE1] focus:outline-none focus:ring-2 focus:ring-[#E8742A]"
                 >
                   <option value="Male">Male</option>
                   <option value="Female">Female</option>
@@ -175,24 +175,24 @@ export default function ProfilePage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Mobile Number *</label>
+                <label className="block text-xs font-semibold text-[#2B1A12] mb-1">Mobile Number *</label>
                 <input
                   type="text"
                   name="mobileNumber"
                   value={formData.mobileNumber || ''}
                   onChange={handleChange}
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-400"
+                  className="w-full px-3.5 py-2.5 bg-[#FAF5EF] border border-[#2B1A12] rounded-xl text-xs sm:text-sm focus:bg-[#F4EBE1] focus:outline-none focus:ring-2 focus:ring-[#E8742A]"
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Email Address (Optional)</label>
+                <label className="block text-xs font-semibold text-[#2B1A12] mb-1">Email Address (Optional)</label>
                 <input
                   type="email"
                   name="email"
                   value={formData.email || ''}
                   onChange={handleChange}
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-400"
+                  className="w-full px-3.5 py-2.5 bg-[#FAF5EF] border border-[#2B1A12] rounded-xl text-xs sm:text-sm focus:bg-[#F4EBE1] focus:outline-none focus:ring-2 focus:ring-[#E8742A]"
                 />
               </div>
             </div>
@@ -202,51 +202,51 @@ export default function ProfilePage() {
         {/* Tab 2: Location */}
         {activeTab === 'location' && (
           <div className="space-y-4">
-            <h3 className="text-sm font-bold text-slate-900 border-b border-slate-100 pb-2">
+            <h3 className="text-sm font-bold text-[#2B1A12] border-b border-[#2B1A12]/15 pb-2">
               Residential Geography
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">State *</label>
+                <label className="block text-xs font-semibold text-[#2B1A12] mb-1">State *</label>
                 <input
                   type="text"
                   name="state"
                   value={formData.state || ''}
                   onChange={handleChange}
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-400"
+                  className="w-full px-3.5 py-2.5 bg-[#FAF5EF] border border-[#2B1A12] rounded-xl text-xs sm:text-sm focus:bg-[#F4EBE1] focus:outline-none focus:ring-2 focus:ring-[#E8742A]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">District *</label>
+                <label className="block text-xs font-semibold text-[#2B1A12] mb-1">District *</label>
                 <input
                   type="text"
                   name="district"
                   value={formData.district || ''}
                   onChange={handleChange}
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-400"
+                  className="w-full px-3.5 py-2.5 bg-[#FAF5EF] border border-[#2B1A12] rounded-xl text-xs sm:text-sm focus:bg-[#F4EBE1] focus:outline-none focus:ring-2 focus:ring-[#E8742A]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">City or Village *</label>
+                <label className="block text-xs font-semibold text-[#2B1A12] mb-1">City or Village *</label>
                 <input
                   type="text"
                   name="cityVillage"
                   value={formData.cityVillage || ''}
                   onChange={handleChange}
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-400"
+                  className="w-full px-3.5 py-2.5 bg-[#FAF5EF] border border-[#2B1A12] rounded-xl text-xs sm:text-sm focus:bg-[#F4EBE1] focus:outline-none focus:ring-2 focus:ring-[#E8742A]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Residence Type *</label>
+                <label className="block text-xs font-semibold text-[#2B1A12] mb-1">Residence Type *</label>
                 <select
                   name="residenceType"
                   value={formData.residenceType || 'Rural'}
                   onChange={handleChange}
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-400"
+                  className="w-full px-3.5 py-2.5 bg-[#FAF5EF] border border-[#2B1A12] rounded-xl text-xs sm:text-sm focus:bg-[#F4EBE1] focus:outline-none focus:ring-2 focus:ring-[#E8742A]"
                 >
                   <option value="Rural">Rural (Gram Panchayat)</option>
                   <option value="Urban">Urban (Municipality)</option>
@@ -259,42 +259,42 @@ export default function ProfilePage() {
         {/* Tab 3: Family & Income */}
         {activeTab === 'family' && (
           <div className="space-y-4">
-            <h3 className="text-sm font-bold text-slate-900 border-b border-slate-100 pb-2">
+            <h3 className="text-sm font-bold text-[#2B1A12] border-b border-[#2B1A12]/15 pb-2">
               Household Economics
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Annual Family Income (₹) *</label>
+                <label className="block text-xs font-semibold text-[#2B1A12] mb-1">Annual Family Income (₹) *</label>
                 <input
                   type="number"
                   name="annualFamilyIncome"
                   value={formData.annualFamilyIncome || ''}
                   onChange={handleChange}
                   placeholder="e.g. 185000"
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-400"
+                  className="w-full px-3.5 py-2.5 bg-[#FAF5EF] border border-[#2B1A12] rounded-xl text-xs sm:text-sm focus:bg-[#F4EBE1] focus:outline-none focus:ring-2 focus:ring-[#E8742A]"
                 />
-                <p className="text-[11px] text-slate-400 mt-1">Used for low-income & EWS scheme criteria.</p>
+                <p className="text-[11px] text-[#2B1A12]/55 mt-1">Used for low-income & EWS scheme criteria.</p>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Family Size</label>
+                <label className="block text-xs font-semibold text-[#2B1A12] mb-1">Family Size</label>
                 <input
                   type="number"
                   name="familySize"
                   value={formData.familySize || ''}
                   onChange={handleChange}
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-400"
+                  className="w-full px-3.5 py-2.5 bg-[#FAF5EF] border border-[#2B1A12] rounded-xl text-xs sm:text-sm focus:bg-[#F4EBE1] focus:outline-none focus:ring-2 focus:ring-[#E8742A]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Primary Occupation *</label>
+                <label className="block text-xs font-semibold text-[#2B1A12] mb-1">Primary Occupation *</label>
                 <select
                   name="primaryOccupation"
                   value={formData.primaryOccupation || 'Farmer'}
                   onChange={handleChange}
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-400"
+                  className="w-full px-3.5 py-2.5 bg-[#FAF5EF] border border-[#2B1A12] rounded-xl text-xs sm:text-sm focus:bg-[#F4EBE1] focus:outline-none focus:ring-2 focus:ring-[#E8742A]"
                 >
                   <option value="Farmer">Farmer / Agriculture</option>
                   <option value="Daily Wage Laborer">Daily Wage Laborer</option>
@@ -307,12 +307,12 @@ export default function ProfilePage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Marital Status</label>
+                <label className="block text-xs font-semibold text-[#2B1A12] mb-1">Marital Status</label>
                 <select
                   name="maritalStatus"
                   value={formData.maritalStatus || 'Married'}
                   onChange={handleChange}
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-400"
+                  className="w-full px-3.5 py-2.5 bg-[#FAF5EF] border border-[#2B1A12] rounded-xl text-xs sm:text-sm focus:bg-[#F4EBE1] focus:outline-none focus:ring-2 focus:ring-[#E8742A]"
                 >
                   <option value="Married">Married</option>
                   <option value="Unmarried">Unmarried</option>
@@ -326,18 +326,18 @@ export default function ProfilePage() {
         {/* Tab 4: Additional Information & Assets */}
         {activeTab === 'additional' && (
           <div className="space-y-4">
-            <h3 className="text-sm font-bold text-slate-900 border-b border-slate-100 pb-2">
+            <h3 className="text-sm font-bold text-[#2B1A12] border-b border-[#2B1A12]/15 pb-2">
               Socio-Economic & Asset Criteria
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Social Category</label>
+                <label className="block text-xs font-semibold text-[#2B1A12] mb-1">Social Category</label>
                 <select
                   name="socialCategory"
                   value={formData.socialCategory || 'OBC'}
                   onChange={handleChange}
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-400"
+                  className="w-full px-3.5 py-2.5 bg-[#FAF5EF] border border-[#2B1A12] rounded-xl text-xs sm:text-sm focus:bg-[#F4EBE1] focus:outline-none focus:ring-2 focus:ring-[#E8742A]"
                 >
                   <option value="General">General</option>
                   <option value="OBC">OBC (Other Backward Class)</option>
@@ -348,49 +348,49 @@ export default function ProfilePage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Land Holding (Acres)</label>
+                <label className="block text-xs font-semibold text-[#2B1A12] mb-1">Land Holding (Acres)</label>
                 <input
                   type="number"
                   step="0.1"
                   name="landHoldingAcres"
                   value={formData.landHoldingAcres || ''}
                   onChange={handleChange}
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-purple-400"
+                  className="w-full px-3.5 py-2.5 bg-[#FAF5EF] border border-[#2B1A12] rounded-xl text-xs sm:text-sm focus:bg-[#F4EBE1] focus:outline-none focus:ring-2 focus:ring-[#E8742A]"
                 />
-                <p className="text-[11px] text-slate-400 mt-1">Required for PM-KISAN & farm subsidies.</p>
+                <p className="text-[11px] text-[#2B1A12]/55 mt-1">Required for PM-KISAN & farm subsidies.</p>
               </div>
             </div>
 
-            <div className="pt-2 space-y-2.5 border-t border-slate-100">
-              <label className="flex items-center gap-2 cursor-pointer text-xs text-slate-700">
+            <div className="pt-2 space-y-2.5 border-t border-[#2B1A12]/15">
+              <label className="flex items-center gap-2 cursor-pointer text-xs text-[#2B1A12]">
                 <input
                   type="checkbox"
                   name="hasCultivableLand"
                   checked={formData.hasCultivableLand || false}
                   onChange={handleChange}
-                  className="rounded text-purple-600 focus:ring-purple-400"
+                  className="rounded text-[#E8742A] focus:ring-[#E8742A]"
                 />
                 <span>Holds active cultivable agricultural land</span>
               </label>
 
-              <label className="flex items-center gap-2 cursor-pointer text-xs text-slate-700">
+              <label className="flex items-center gap-2 cursor-pointer text-xs text-[#2B1A12]">
                 <input
                   type="checkbox"
                   name="hasPuccaHouse"
                   checked={formData.hasPuccaHouse || false}
                   onChange={handleChange}
-                  className="rounded text-purple-600 focus:ring-purple-400"
+                  className="rounded text-[#E8742A] focus:ring-[#E8742A]"
                 />
                 <span>Family owns a permanent pucca house (Uncheck if living in kutcha house)</span>
               </label>
 
-              <label className="flex items-center gap-2 cursor-pointer text-xs text-slate-700">
+              <label className="flex items-center gap-2 cursor-pointer text-xs text-[#2B1A12]">
                 <input
                   type="checkbox"
                   name="isIncomeTaxPayee"
                   checked={formData.isIncomeTaxPayee || false}
                   onChange={handleChange}
-                  className="rounded text-purple-600 focus:ring-purple-400"
+                  className="rounded text-[#E8742A] focus:ring-[#E8742A]"
                 />
                 <span>Pays personal income tax (Exclusion criterion for several welfare schemes)</span>
               </label>
@@ -399,18 +399,18 @@ export default function ProfilePage() {
         )}
 
         {/* Action Buttons */}
-        <div className="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
+        <div className="pt-4 border-t border-[#2B1A12]/15 flex items-center justify-end gap-3">
           <button
             type="button"
             onClick={() => setFormData({ ...profile })}
-            className="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors"
+            className="px-4 py-2.5 rounded-xl text-xs font-semibold text-[#2B1A12]/80 hover:bg-[#E6D8CC] transition-colors"
           >
             Discard Changes
           </button>
           <button
             type="submit"
             disabled={loading || saving}
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold text-white bg-violet-600 hover:bg-violet-700 disabled:opacity-60 shadow-md shadow-purple-500/20 transition-all"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold text-white bg-[#F5B82E] text-[#2B1A12] hover:bg-[#E8742A] disabled:opacity-60 shadow-md  transition-all"
           >
             <Save className="w-4 h-4" />
             <span>{saving ? 'Saving...' : 'Save Profile Information'}</span>

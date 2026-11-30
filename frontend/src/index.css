@@ -3,22 +3,21 @@
 @tailwind utilities;
 
 /* =====================================================
-   BENEFO — Indian Folk-Art Theme
-   CSS custom properties for the full design system
+   BENEFO — Hand-Drawn Indian Editorial Theme Tokens
    ===================================================== */
 :root {
-  --color-bg-base:    #E6D8CC;
-  --color-bg-card:    #F4EBE1;
-  --color-terra:      #E8742A;
-  --color-coral:      #E8524A;
-  --color-saffron:    #F5B82E;
-  --color-teal:       #7FC4D6;
-  --color-foliage:    #7CC4A0;
-  --color-magenta:    #E86FA0;
-  --color-ink:        #2B1A12;
-  --outline-width:    2.5px;
-  --shadow-sticker:   6px 6px 0 var(--color-ink);
-  --shadow-sticker-sm:3px 3px 0 var(--color-ink);
+  --color-bg-base: #E6D8CC;
+  --color-bg-card: #F4EBE1;
+  --color-terra: #E8742A;
+  --color-coral: #E8524A;
+  --color-saffron: #F5B82E;
+  --color-teal: #7FC4D6;
+  --color-foliage: #7CC4A0;
+  --color-magenta: #E86FA0;
+  --color-ink: #2B1A12;
+  --outline-width: 2.5px;
+  --shadow-sticker: 6px 6px 0 var(--color-ink);
+  --shadow-sticker-sm: 3px 3px 0 var(--color-ink);
 }
 
 @layer base {
@@ -32,49 +31,64 @@
     background-color: var(--color-bg-base);
     color: var(--color-ink);
     overflow-x: hidden;
-    font-family: 'Baloo 2', 'Nunito', system-ui, sans-serif;
+    font-family: 'Nunito', 'Noto Sans Devanagari', system-ui, sans-serif;
   }
 
-  /* Focus rings — terracotta outlined */
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Baloo 2', 'Noto Sans Devanagari', system-ui, sans-serif;
+  }
+
   :focus-visible {
     outline: 2.5px solid var(--color-terra);
     outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(43, 26, 18, 0.2);
   }
 }
 
-/* =====================================================
-   Load fonts: Baloo 2 (Latin + Devanagari), Noto Sans Devanagari
-   Added via index.html Google Fonts link; declared here for reference.
-   ===================================================== */
-
-/* =====================================================
-   GLASS / CARD PANELS — re-skinned with cream + dark outline
-   ===================================================== */
+/* Cream & Ink Sticker Panels */
 .glass-panel {
-  background: rgba(244, 235, 225, 0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(244, 235, 225, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: var(--outline-width) solid var(--color-ink);
   box-shadow: var(--shadow-sticker);
 }
 
 .glass-panel-subtle {
-  background: rgba(244, 235, 225, 0.75);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 2px solid rgba(43, 26, 18, 0.25);
+  background: rgba(244, 235, 225, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 2px solid var(--color-ink);
+  box-shadow: var(--shadow-sticker-sm);
 }
 
 .glass-panel-dark {
-  background: rgba(43, 26, 18, 0.88);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(43, 26, 18, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: var(--outline-width) solid var(--color-terra);
 }
 
-/* =====================================================
-   GRADIENT TEXT — terracotta → coral → saffron
-   ===================================================== */
+.sticker-card {
+  background: var(--color-bg-card);
+  border: var(--outline-width) solid var(--color-ink);
+  box-shadow: var(--shadow-sticker);
+  border-radius: 24px;
+}
+
+.sticker-input {
+  background: #FAF5EF;
+  color: var(--color-ink);
+  border: 2px solid var(--color-ink);
+  border-radius: 12px;
+}
+.sticker-input:focus {
+  outline: none;
+  border-color: var(--color-terra);
+  box-shadow: 0 0 0 3px rgba(232, 116, 42, 0.25);
+}
+
+/* Terracotta -> Coral -> Saffron Gradient Text */
 .gradient-text {
   background: linear-gradient(135deg, #E8742A 0%, #E8524A 50%, #F5B82E 100%);
   -webkit-background-clip: text;
@@ -82,99 +96,133 @@
   background-clip: text;
 }
 
-/* =====================================================
-   BACKGROUND HELPERS
-   ===================================================== */
 .gradient-bg {
-  background: linear-gradient(135deg, #E8742A 0%, #E8524A 50%, #E86FA0 100%);
+  background: linear-gradient(135deg, #E8742A 0%, #E8524A 55%, #F5B82E 100%);
 }
 
-/* Warm beige mesh with colourful folk-art blobs */
+/* Warm Beige Mesh with Folk-Art Blobs + Subtle Grain */
 .mesh-bg {
+  position: relative;
   background-color: var(--color-bg-base);
   background-image:
-    radial-gradient(at 15% 20%, rgba(232,116,42,0.18) 0px, transparent 55%),
-    radial-gradient(at 82% 15%, rgba(127,196,214,0.20) 0px, transparent 50%),
-    radial-gradient(at 50% 85%, rgba(245,184,46,0.14) 0px, transparent 55%),
-    radial-gradient(at 10% 75%, rgba(232,82,74,0.12) 0px, transparent 45%),
-    radial-gradient(at 90% 70%, rgba(124,196,160,0.14) 0px, transparent 50%);
+    radial-gradient(at 14% 18%, rgba(232, 82, 74, 0.14) 0px, transparent 52%),
+    radial-gradient(at 84% 16%, rgba(127, 196, 214, 0.20) 0px, transparent 50%),
+    radial-gradient(at 52% 84%, rgba(245, 184, 46, 0.16) 0px, transparent 55%),
+    radial-gradient(at 88% 78%, rgba(124, 196, 160, 0.14) 0px, transparent 50%);
 }
 
-/* Optional paper-grain texture overlay — pointer-events: none so clicks pass through */
 .mesh-bg::after {
   content: '';
   position: absolute;
   inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
   pointer-events: none;
   z-index: 0;
-  opacity: 0.6;
 }
 
-/* =====================================================
-   STICKER BUTTON — shared outlined-shadow style
-   ===================================================== */
+/* Shared Illustration Classes */
+.illustration-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.illustration-frame {
+  border-radius: 24px;
+  border: 2.5px solid var(--color-ink);
+  box-shadow: 6px 6px 0 var(--color-ink);
+  pointer-events: none;
+  user-select: none;
+  max-width: 100%;
+}
+
+/* Pressable Sticker Button */
 .btn-sticker {
-  border: var(--outline-width) solid var(--color-ink);
-  box-shadow: var(--shadow-sticker-sm);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  border: 2.5px solid var(--color-ink);
+  box-shadow: 3px 3px 0 var(--color-ink);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
 .btn-sticker:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--color-ink);
+  transform: translate(3px, 3px);
+  box-shadow: 0px 0px 0 var(--color-ink);
 }
 .btn-sticker:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--color-ink);
+  transform: translate(3px, 3px);
+  box-shadow: 0px 0px 0 var(--color-ink);
 }
 
-/* =====================================================
-   PROMPT CHIP HOVER BOUNCE
-   ===================================================== */
+/* Prompt Chip */
 .prompt-chip {
   background: var(--color-bg-card);
+  color: var(--color-ink);
   border: 2px solid var(--color-ink);
   box-shadow: 2px 2px 0 var(--color-ink);
-  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.15s ease;
+  transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
 }
 .prompt-chip:hover {
   background: var(--color-saffron);
   transform: translateY(-2px);
-  box-shadow: 3px 5px 0 var(--color-ink);
+  box-shadow: 3px 4px 0 var(--color-ink);
 }
 .prompt-chip:active {
   transform: translateY(1px);
   box-shadow: 1px 1px 0 var(--color-ink);
 }
 
-/* =====================================================
-   HERO IMAGE — floating animation
-   ===================================================== */
-.hero-illustration {
-  animation: heroFloat 6s ease-in-out infinite;
-  border-radius: 24px;
-  border: 2.5px solid var(--color-ink);
-  box-shadow: 6px 6px 0 var(--color-ink);
-  pointer-events: none;
-  user-select: none;
+/* Hand-drawn Wavy Active Nav Underline */
+.nav-link-active {
+  color: var(--color-terra);
+  text-decoration: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: var(--color-saffron);
+  text-decoration-thickness: 2.5px;
+  text-underline-offset: 6px;
 }
-@keyframes heroFloat {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50%       { transform: translateY(-6px) rotate(0deg); }
+
+/* Floating Bottom-Right Widget Launcher Override */
+.ss-launcher {
+  background: linear-gradient(135deg, var(--color-coral) 0%, var(--color-saffron) 100%) !important;
+  border: 2.5px solid var(--color-ink) !important;
+  box-shadow: 4px 4px 0 var(--color-ink) !important;
+  color: var(--color-ink) !important;
 }
+.ss-launcher:hover {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 2px 2px 0 var(--color-ink) !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .hero-illustration {
-    animation: none;
-  }
-  .animate-blob-drift, .animate-float, .animate-pulse, .animate-bounce, .animate-spin, .animate-ping {
+  .animate-blob-drift,
+  .animate-hero-drift,
+  .animate-float,
+  .animate-pulse,
+  .animate-bounce,
+  .animate-spin,
+  .animate-ping {
     animation: none !important;
   }
 }
 
-/* =====================================================
-   SCROLLBAR — terracotta tinted
-   ===================================================== */
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #E8742A; border-radius: 9999px; }
-::-webkit-scrollbar-thumb:hover { background: #E8524A; }
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E8742A;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E8524A;
+}

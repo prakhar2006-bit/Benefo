@@ -10,7 +10,7 @@ export default function AppLayout() {
   const { toastMessage } = useProfile();
 
   return (
-    <div className="min-h-screen bg-[#FAF9FD] flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-[#E6D8CC] flex flex-col lg:flex-row">
       {/* Desktop Persistent Sidebar */}
       <Sidebar />
 
@@ -18,15 +18,15 @@ export default function AppLayout() {
       {mobileSidebarOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm transition-opacity"
+            className="fixed inset-0 bg-[#2B1A12]/45 backdrop-blur-sm transition-opacity"
             onClick={() => setMobileSidebarOpen(false)}
           ></div>
-          <div className="relative w-72 max-w-[85%] bg-white h-full shadow-2xl flex flex-col z-10 animate-in slide-in-from-left duration-200">
-            <div className="p-4 flex items-center justify-between border-b border-slate-100">
-              <span className="text-sm font-bold text-slate-800">BENEFO Menu</span>
+          <div className="relative w-72 max-w-[85%] bg-[#F4EBE1] border-r-[2.5px] border-[#2B1A12] h-full shadow-2xl flex flex-col z-10 animate-in slide-in-from-left duration-200">
+            <div className="p-4 flex items-center justify-between border-b-2 border-[#2B1A12]/15">
+              <span className="text-sm font-extrabold font-display text-[#2B1A12]">BENEFO Menu</span>
               <button
                 onClick={() => setMobileSidebarOpen(false)}
-                className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100"
+                className="p-1.5 rounded-lg text-[#2B1A12] hover:bg-[#E6D8CC] border-2 border-[#2B1A12]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -44,8 +44,8 @@ export default function AppLayout() {
 
         {/* Global Toast Alert — positioned cleanly below navbar so it never collides with the bottom-right chatbot launcher */}
         {toastMessage && (
-          <div className="fixed top-24 right-4 sm:right-6 z-[60] flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-2xl animate-in slide-in-from-top-3 duration-200">
-            <CheckCircle className="w-4 h-4 text-emerald-400" />
+          <div className="fixed top-24 right-4 sm:right-6 z-[60] flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#2B1A12] text-[#F4EBE1] border-2 border-[#F5B82E] text-xs font-bold shadow-[4px_4px_0_#E8742A] animate-in slide-in-from-top-3 duration-200">
+            <CheckCircle className="w-4 h-4 text-[#7CC4A0]" />
             <span>{toastMessage}</span>
           </div>
         )}

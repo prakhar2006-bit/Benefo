@@ -93,11 +93,11 @@ export default function SettingsPage() {
 
   return (
     <div className="max-w-4xl mx-auto space-y-6 pb-12">
-      <div className="p-6 rounded-3xl bg-white border border-slate-200/80 shadow-soft">
-        <h1 className="text-2xl font-extrabold text-slate-900">
+      <div className="p-6 rounded-3xl bg-[#F4EBE1] border border-[#2B1A12] shadow-[4px_4px_0_#2B1A12]">
+        <h1 className="text-2xl font-extrabold text-[#2B1A12]">
           Application Settings
         </h1>
-        <p className="text-xs text-slate-500 mt-1">
+        <p className="text-xs text-[#2B1A12]/70 mt-1">
           Customize your voice preferences, security, language, and privacy preferences.
         </p>
       </div>
@@ -120,21 +120,21 @@ export default function SettingsPage() {
       )}
 
       {/* Voice & Speech Preferences */}
-      <div className="p-6 rounded-3xl bg-white border border-slate-200/80 shadow-soft space-y-4">
-        <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-2">
-          <Volume2 className="w-4 h-4 text-purple-600" />
+      <div className="p-6 rounded-3xl bg-[#F4EBE1] border border-[#2B1A12] shadow-[4px_4px_0_#2B1A12] space-y-4">
+        <h3 className="text-sm font-bold text-[#2B1A12] flex items-center gap-2 border-b border-[#2B1A12]/15 pb-2">
+          <Volume2 className="w-4 h-4 text-[#E8742A]" />
           <span>Voice & Audio Settings</span>
         </h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
           <div>
-            <label className="block font-semibold text-slate-700 mb-1">
+            <label className="block font-semibold text-[#2B1A12] mb-1">
               Primary Spoken Language
             </label>
             <select
               value={language}
               onChange={(e) => handleLanguageChange(e.target.value)}
-              className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl"
+              className="w-full px-3 py-2 bg-[#FAF5EF] border border-[#2B1A12] rounded-xl"
             >
               <option value="en">English (India)</option>
               <option value="hi">हिन्दी (Hindi)</option>
@@ -142,13 +142,13 @@ export default function SettingsPage() {
           </div>
 
           <div>
-            <label className="block font-semibold text-slate-700 mb-1">
+            <label className="block font-semibold text-[#2B1A12] mb-1">
               AI Voice Speech Pace
             </label>
             <select
               value={speechRate}
               onChange={(e) => handleSpeechRateChange(e.target.value)}
-              className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl"
+              className="w-full px-3 py-2 bg-[#FAF5EF] border border-[#2B1A12] rounded-xl"
             >
               <option value="slow">Slow & Clear (Rural Dialect Friendly)</option>
               <option value="normal">Standard Natural Pace</option>
@@ -158,12 +158,12 @@ export default function SettingsPage() {
         </div>
 
         <div className="pt-2">
-          <label className="flex items-center gap-2 cursor-pointer text-xs text-slate-700">
+          <label className="flex items-center gap-2 cursor-pointer text-xs text-[#2B1A12]">
             <input
               type="checkbox"
               checked={!isMuted}
               onChange={(e) => handleTtsToggle(e.target.checked)}
-              className="rounded text-purple-600 focus:ring-purple-400"
+              className="rounded text-[#E8742A] focus:ring-[#E8742A]"
             />
             <span>Enable Automatic Text-to-Speech audio response playback</span>
           </label>
@@ -171,20 +171,20 @@ export default function SettingsPage() {
       </div>
 
       {/* Security & Data Privacy */}
-      <div className="p-6 rounded-3xl bg-white border border-slate-200/80 shadow-soft space-y-4">
-        <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-2">
-          <ShieldCheck className="w-4 h-4 text-purple-600" />
+      <div className="p-6 rounded-3xl bg-[#F4EBE1] border border-[#2B1A12] shadow-[4px_4px_0_#2B1A12] space-y-4">
+        <h3 className="text-sm font-bold text-[#2B1A12] flex items-center gap-2 border-b border-[#2B1A12]/15 pb-2">
+          <ShieldCheck className="w-4 h-4 text-[#E8742A]" />
           <span>Privacy & Citizen Data Encryption</span>
         </h3>
 
-        <p className="text-xs text-slate-600 leading-relaxed">
+        <p className="text-xs text-[#2B1A12]/80 leading-relaxed">
           BENEFO processes citizen identification solely for eligibility rule evaluation. Documents and personal details are encrypted at rest and never shared with third-party advertisers.
         </p>
 
         <div className="pt-2 flex flex-wrap gap-3">
           <button
             onClick={handleClearCache}
-            className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-colors"
+            className="px-4 py-2 rounded-xl text-xs font-semibold text-[#2B1A12] bg-[#E6D8CC] hover:bg-slate-200 border border-[#2B1A12] transition-colors"
           >
             Clear Local Browser Cache
           </button>
@@ -192,10 +192,10 @@ export default function SettingsPage() {
       </div>
 
       {/* Account Session & Logout */}
-      <div className="p-6 rounded-3xl bg-white border border-rose-200/80 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="p-6 rounded-3xl bg-[#F4EBE1] border border-rose-200/80 shadow-[4px_4px_0_#2B1A12] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h4 className="text-sm font-bold text-rose-900">Sign Out of Account</h4>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[#2B1A12]/70">
             End your active citizen portal session on this device.
           </p>
         </div>

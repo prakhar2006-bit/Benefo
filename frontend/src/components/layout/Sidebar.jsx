@@ -40,13 +40,13 @@ export default function Sidebar({ mobile = false }) {
     <aside
       className={
         mobile
-          ? 'w-full bg-white flex flex-col justify-between min-h-full select-none'
-          : 'w-64 bg-white border-r border-slate-200/80 flex-col justify-between shrink-0 h-screen sticky top-0 hidden lg:flex select-none'
+          ? 'w-full bg-[#F4EBE1] flex flex-col justify-between min-h-full select-none'
+          : 'w-64 bg-[#F4EBE1] border-r-[2.5px] border-[#2B1A12] flex-col justify-between shrink-0 h-screen sticky top-0 hidden lg:flex select-none'
       }
     >
       {/* Top Branding */}
       <div>
-        <div className="h-20 px-6 flex items-center border-b border-slate-100">
+        <div className="h-20 px-6 flex items-center border-b-2 border-[#2B1A12]/15">
           <Logo size="md" showTagline={true} />
         </div>
 
@@ -59,23 +59,23 @@ export default function Sidebar({ mobile = false }) {
                 key={item.path}
                 to={item.path}
                 className={({ isActive }) =>
-                  `flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 ${
+                  `flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 ${
                     isActive
-                      ? 'bg-purple-50 text-purple-700 font-semibold shadow-sm shadow-purple-100/50'
+                      ? 'bg-[#F5B82E] text-[#2B1A12] border-2 border-[#2B1A12] shadow-[3px_3px_0_#2B1A12]'
                       : item.highlight
-                      ? 'text-purple-600 hover:bg-purple-50/60 font-medium'
-                      : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                      ? 'text-[#B84E10] hover:bg-[#FAD0A8]/50 border-2 border-transparent'
+                      : 'text-[#2B1A12]/80 hover:bg-[#E6D8CC] hover:text-[#2B1A12] border-2 border-transparent'
                   }`
                 }
               >
                 {({ isActive }) => (
                   <>
                     <div className="flex items-center gap-3">
-                      <Icon className={`w-4 h-4 ${isActive ? 'text-purple-700' : item.highlight ? 'text-purple-600' : 'text-slate-400'}`} />
+                      <Icon className={`w-4 h-4 ${isActive ? 'text-[#2B1A12]' : item.highlight ? 'text-[#E8742A]' : 'text-[#2B1A12]/60'}`} />
                       <span>{item.label}</span>
                     </div>
                     {item.highlight && (
-                      <span className="w-2 h-2 rounded-full bg-violet-600 animate-pulse"></span>
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#E8524A] border border-[#2B1A12] animate-pulse"></span>
                     )}
                   </>
                 )}
@@ -86,43 +86,43 @@ export default function Sidebar({ mobile = false }) {
       </div>
 
       {/* Bottom Profile Completion & User Session Card */}
-      <div className="p-4 border-t border-slate-100 space-y-3">
+      <div className="p-4 border-t-2 border-[#2B1A12]/15 space-y-3">
         {/* Profile Completion Indicator */}
         <Link
           to="/profile"
-          className="block p-3 rounded-xl bg-gradient-to-br from-purple-50/80 to-violet-50/50 border border-purple-100 hover:border-purple-200 transition-all group"
+          className="block p-3 rounded-xl bg-[#E6D8CC] border-2 border-[#2B1A12] shadow-[2px_2px_0_#2B1A12] hover:bg-[#FAD0A8]/60 transition-all group"
         >
           <div className="flex items-center justify-between mb-1.5">
-            <span className="text-xs font-semibold text-purple-900">Profile Readiness</span>
-            <span className="text-xs font-bold text-purple-700">{completionScore}%</span>
+            <span className="text-xs font-extrabold text-[#2B1A12]">Profile Readiness</span>
+            <span className="text-xs font-extrabold text-[#B84E10]">{completionScore}%</span>
           </div>
-          <div className="w-full bg-purple-200/60 rounded-full h-1.5 overflow-hidden">
+          <div className="w-full bg-[#F4EBE1] border border-[#2B1A12] rounded-full h-2 overflow-hidden">
             <div
-              className="bg-gradient-to-r from-violet-600 to-fuchsia-500 h-1.5 rounded-full transition-all duration-500"
+              className="bg-gradient-to-r from-[#E8742A] to-[#F5B82E] h-full rounded-full transition-all duration-500"
               style={{ width: `${completionScore}%` }}
             ></div>
           </div>
-          <p className="text-[11px] text-purple-700/80 mt-1.5 flex items-center justify-between">
+          <p className="text-[11px] text-[#2B1A12]/80 font-semibold mt-1.5 flex items-center justify-between">
             <span>Unlock all scheme checks</span>
             <ChevronRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
           </p>
         </Link>
 
         {/* User Card */}
-        <div className="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-100">
+        <div className="flex items-center justify-between p-2 rounded-xl bg-[#E6D8CC] border-2 border-[#2B1A12]">
           <div className="flex items-center gap-2.5 overflow-hidden">
-            <div className="w-8 h-8 rounded-full bg-violet-600 text-white text-xs font-bold flex items-center justify-center shrink-0 shadow-sm">
+            <div className="w-8 h-8 rounded-full bg-[#E8742A] text-[#2B1A12] border-2 border-[#2B1A12] text-xs font-extrabold flex items-center justify-center shrink-0">
               {user?.avatar || 'RP'}
             </div>
             <div className="overflow-hidden">
-              <p className="text-xs font-semibold text-slate-800 truncate">{user?.fullName || 'Citizen User'}</p>
-              <p className="text-[10px] text-slate-500 truncate">{user?.state || 'India'}</p>
+              <p className="text-xs font-bold text-[#2B1A12] truncate">{user?.fullName || 'Citizen User'}</p>
+              <p className="text-[10px] text-[#2B1A12]/70 truncate font-medium">{user?.state || 'India'}</p>
             </div>
           </div>
           <button
             onClick={handleLogout}
             title="Log Out"
-            className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+            className="p-1.5 rounded-lg text-[#2B1A12]/70 hover:text-[#E8524A] hover:bg-[#F4EBE1] transition-colors"
           >
             <LogOut className="w-4 h-4" />
           </button>
