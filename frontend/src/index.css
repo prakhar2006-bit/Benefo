@@ -2,72 +2,179 @@
 @tailwind components;
 @tailwind utilities;
 
+/* =====================================================
+   BENEFO — Indian Folk-Art Theme
+   CSS custom properties for the full design system
+   ===================================================== */
+:root {
+  --color-bg-base:    #E6D8CC;
+  --color-bg-card:    #F4EBE1;
+  --color-terra:      #E8742A;
+  --color-coral:      #E8524A;
+  --color-saffron:    #F5B82E;
+  --color-teal:       #7FC4D6;
+  --color-foliage:    #7CC4A0;
+  --color-magenta:    #E86FA0;
+  --color-ink:        #2B1A12;
+  --outline-width:    2.5px;
+  --shadow-sticker:   6px 6px 0 var(--color-ink);
+  --shadow-sticker-sm:3px 3px 0 var(--color-ink);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
     overflow-x: hidden;
   }
-  
+
   body {
-    background-color: #FAF9FD;
-    color: #1E293B;
+    background-color: var(--color-bg-base);
+    color: var(--color-ink);
     overflow-x: hidden;
+    font-family: 'Baloo 2', 'Nunito', system-ui, sans-serif;
+  }
+
+  /* Focus rings — terracotta outlined */
+  :focus-visible {
+    outline: 2.5px solid var(--color-terra);
+    outline-offset: 2px;
   }
 }
 
-/* Custom Glassmorphism & UI Accents */
+/* =====================================================
+   Load fonts: Baloo 2 (Latin + Devanagari), Noto Sans Devanagari
+   Added via index.html Google Fonts link; declared here for reference.
+   ===================================================== */
+
+/* =====================================================
+   GLASS / CARD PANELS — re-skinned with cream + dark outline
+   ===================================================== */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(244, 235, 225, 0.92);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(226, 218, 245, 0.7);
+  border: var(--outline-width) solid var(--color-ink);
+  box-shadow: var(--shadow-sticker);
 }
 
 .glass-panel-subtle {
-  background: rgba(255, 255, 255, 0.65);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(235, 230, 248, 0.6);
+  background: rgba(244, 235, 225, 0.75);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 2px solid rgba(43, 26, 18, 0.25);
 }
 
 .glass-panel-dark {
-  background: rgba(30, 16, 60, 0.85);
+  background: rgba(43, 26, 18, 0.88);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(139, 92, 246, 0.25);
+  border: var(--outline-width) solid var(--color-terra);
 }
 
+/* =====================================================
+   GRADIENT TEXT — terracotta → coral → saffron
+   ===================================================== */
 .gradient-text {
-  background: linear-gradient(135deg, #6D28D9 0%, #9333EA 50%, #C026D3 100%);
+  background: linear-gradient(135deg, #E8742A 0%, #E8524A 50%, #F5B82E 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
+/* =====================================================
+   BACKGROUND HELPERS
+   ===================================================== */
 .gradient-bg {
-  background: linear-gradient(135deg, #7C3AED 0%, #6D28D9 50%, #4C1D95 100%);
+  background: linear-gradient(135deg, #E8742A 0%, #E8524A 50%, #E86FA0 100%);
 }
 
+/* Warm beige mesh with colourful folk-art blobs */
 .mesh-bg {
-  background-color: #FAF9FD;
-  background-image: 
-    radial-gradient(at 15% 15%, rgba(139, 92, 246, 0.08) 0px, transparent 50%),
-    radial-gradient(at 85% 20%, rgba(192, 38, 211, 0.06) 0px, transparent 50%),
-    radial-gradient(at 50% 80%, rgba(99, 102, 241, 0.07) 0px, transparent 50%);
+  background-color: var(--color-bg-base);
+  background-image:
+    radial-gradient(at 15% 20%, rgba(232,116,42,0.18) 0px, transparent 55%),
+    radial-gradient(at 82% 15%, rgba(127,196,214,0.20) 0px, transparent 50%),
+    radial-gradient(at 50% 85%, rgba(245,184,46,0.14) 0px, transparent 55%),
+    radial-gradient(at 10% 75%, rgba(232,82,74,0.12) 0px, transparent 45%),
+    radial-gradient(at 90% 70%, rgba(124,196,160,0.14) 0px, transparent 50%);
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+/* Optional paper-grain texture overlay — pointer-events: none so clicks pass through */
+.mesh-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.6;
 }
-::-webkit-scrollbar-track {
-  background: transparent;
+
+/* =====================================================
+   STICKER BUTTON — shared outlined-shadow style
+   ===================================================== */
+.btn-sticker {
+  border: var(--outline-width) solid var(--color-ink);
+  box-shadow: var(--shadow-sticker-sm);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
-::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
-  border-radius: 9999px;
+.btn-sticker:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--color-ink);
 }
-::-webkit-scrollbar-thumb:hover {
-  background: #94A3B8;
+.btn-sticker:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--color-ink);
 }
+
+/* =====================================================
+   PROMPT CHIP HOVER BOUNCE
+   ===================================================== */
+.prompt-chip {
+  background: var(--color-bg-card);
+  border: 2px solid var(--color-ink);
+  box-shadow: 2px 2px 0 var(--color-ink);
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.15s ease;
+}
+.prompt-chip:hover {
+  background: var(--color-saffron);
+  transform: translateY(-2px);
+  box-shadow: 3px 5px 0 var(--color-ink);
+}
+.prompt-chip:active {
+  transform: translateY(1px);
+  box-shadow: 1px 1px 0 var(--color-ink);
+}
+
+/* =====================================================
+   HERO IMAGE — floating animation
+   ===================================================== */
+.hero-illustration {
+  animation: heroFloat 6s ease-in-out infinite;
+  border-radius: 24px;
+  border: 2.5px solid var(--color-ink);
+  box-shadow: 6px 6px 0 var(--color-ink);
+  pointer-events: none;
+  user-select: none;
+}
+@keyframes heroFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(-6px) rotate(0deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-illustration {
+    animation: none;
+  }
+  .animate-blob-drift, .animate-float, .animate-pulse, .animate-bounce, .animate-spin, .animate-ping {
+    animation: none !important;
+  }
+}
+
+/* =====================================================
+   SCROLLBAR — terracotta tinted
+   ===================================================== */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #E8742A; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #E8524A; }

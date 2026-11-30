@@ -19,7 +19,7 @@ export default function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 w-full glass-panel border-b border-purple-100/60 transition-all">
+    <header className="sticky top-0 z-40 w-full border-b transition-all" style={{background:'rgba(244,235,225,0.95)',backdropFilter:'blur(16px)',borderBottom:'2.5px solid #2B1A12'}}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         {/* Brand Logo */}
         <Logo size="md" showTagline={false} />
@@ -32,11 +32,12 @@ export default function Navbar() {
               <Link
                 key={link.label}
                 to={link.path}
-                className={`text-sm font-medium transition-colors duration-200 ${
+                className={`text-sm font-semibold transition-colors duration-200 ${
                   isActive
-                    ? 'text-purple-700 font-semibold'
-                    : 'text-slate-600 hover:text-purple-600'
+                    ? 'underline underline-offset-4'
+                    : 'hover:underline hover:underline-offset-4'
                 }`}
+                style={{color: isActive ? '#E8742A' : '#2B1A12'}}
               >
                 {link.label}
               </Link>
@@ -49,17 +50,19 @@ export default function Navbar() {
           {/* Language Switcher */}
           <button
             onClick={() => setLanguage(language === 'en' ? 'hi' : 'en')}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-purple-50 text-slate-700 hover:text-purple-700 border border-slate-200/80 transition-all"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg transition-all"
+            style={{background:'#F4EBE1',color:'#E8742A',border:'2px solid #2B1A12',boxShadow:'2px 2px 0 #2B1A12'}}
             title="Toggle Language"
           >
-            <Globe className="w-3.5 h-3.5 text-purple-600" />
+            <Globe className="w-3.5 h-3.5" style={{color:'#E8742A'}} />
             <span>{language === 'en' ? 'English' : 'हिन्दी'}</span>
           </button>
 
           {isAuthenticated ? (
             <Link
               to="/dashboard"
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 rounded-xl shadow-md shadow-purple-500/20 transition-all duration-200"
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-bold rounded-xl transition-all duration-200"
+              style={{background:'linear-gradient(135deg,#E8742A,#E8524A)',color:'#fff',border:'2.5px solid #2B1A12',boxShadow:'3px 3px 0 #2B1A12'}}
             >
               <span>Go to Dashboard</span>
               <ArrowRight className="w-4 h-4" />
@@ -68,13 +71,15 @@ export default function Navbar() {
             <div className="flex items-center gap-3">
               <Link
                 to="/login"
-                className="px-4 py-2 text-sm font-medium text-slate-700 hover:text-purple-700 transition-colors"
+                className="px-4 py-2 text-sm font-semibold transition-colors"
+                style={{color:'#E8742A'}}
               >
                 Sign In
               </Link>
               <Link
                 to="/register"
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 rounded-xl shadow-md shadow-purple-500/20 transition-all duration-200"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-bold rounded-xl transition-all duration-200"
+                style={{background:'linear-gradient(135deg,#E8742A,#E8524A)',color:'#fff',border:'2.5px solid #2B1A12',boxShadow:'3px 3px 0 #2B1A12'}}
               >
                 <span>Get Started</span>
               </Link>
@@ -86,13 +91,15 @@ export default function Navbar() {
         <div className="flex items-center gap-2 md:hidden">
           <button
             onClick={() => setLanguage(language === 'en' ? 'hi' : 'en')}
-            className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 border border-slate-200"
+            className="px-2.5 py-1 text-xs font-bold rounded-lg"
+            style={{background:'#F4EBE1',color:'#E8742A',border:'2px solid #2B1A12'}}
           >
             {language === 'en' ? 'EN' : 'हि'}
           </button>
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-lg text-slate-600 hover:bg-slate-100"
+            className="p-2 rounded-lg"
+            style={{color:'#2B1A12'}}
             aria-label="Toggle Navigation"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -102,23 +109,25 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden glass-panel border-b border-purple-100 px-4 pt-3 pb-6 space-y-3">
+        <div className="md:hidden border-b px-4 pt-3 pb-6 space-y-3" style={{background:'rgba(244,235,225,0.98)',borderBottom:'2.5px solid #2B1A12'}}>
           {navLinks.map((link) => (
             <Link
               key={link.label}
               to={link.path}
               onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-purple-50 hover:text-purple-700"
+              className="block px-3 py-2 rounded-lg text-base font-semibold"
+              style={{color:'#2B1A12'}}
             >
               {link.label}
             </Link>
           ))}
-          <div className="pt-3 border-t border-slate-200/60 flex flex-col gap-2">
+          <div className="pt-3 border-t flex flex-col gap-2" style={{borderColor:'rgba(43,26,18,0.2)'}}>
             {isAuthenticated ? (
               <Link
                 to="/dashboard"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full text-center py-2.5 px-4 rounded-xl text-sm font-semibold text-white bg-violet-600 shadow-md"
+                className="w-full text-center py-2.5 px-4 rounded-xl text-sm font-bold"
+                style={{background:'#E8742A',color:'#fff',border:'2.5px solid #2B1A12',boxShadow:'3px 3px 0 #2B1A12'}}
               >
                 Go to Dashboard
               </Link>
@@ -127,14 +136,16 @@ export default function Navbar() {
                 <Link
                   to="/login"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full text-center py-2 px-4 rounded-xl text-sm font-medium text-slate-700 bg-slate-100"
+                  className="w-full text-center py-2 px-4 rounded-xl text-sm font-semibold"
+                  style={{background:'#F4EBE1',color:'#E8742A',border:'2px solid #2B1A12'}}
                 >
                   Sign In
                 </Link>
                 <Link
                   to="/register"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full text-center py-2.5 px-4 rounded-xl text-sm font-semibold text-white bg-violet-600 shadow-md"
+                  className="w-full text-center py-2.5 px-4 rounded-xl text-sm font-bold"
+                  style={{background:'linear-gradient(135deg,#E8742A,#E8524A)',color:'#fff',border:'2.5px solid #2B1A12',boxShadow:'3px 3px 0 #2B1A12'}}
                 >
                   Get Started
                 </Link>
